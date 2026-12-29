@@ -13,7 +13,7 @@ verify-keys.txt 由本地 local-verify/verify.py 生成，每行：
 
 产物：
   sub-cn / sub-cn.txt  —— 只含白名单命中节点（按本地实测延迟排序）
-  sub / sub.txt / clash.yaml —— 命中数 >= 10 时，直接用白名单结果覆盖，让客户端订阅就是“能用的那批”
+  sub / sub.txt / clash.yaml —— 同样用白名单结果覆盖，让客户端订阅就是“能用的那批”
 '''
 import base64
 import hashlib
@@ -75,12 +75,9 @@ def main():
         return 0
 
     write_sub('sub-cn', picked)
-    if len(picked) >= 10:
-        write_sub('sub', picked)
-        write('clash.yaml', build_clash(picked))
-        print('主订阅 sub / sub.txt / clash.yaml 已替换为白名单结果')
-    else:
-        print('命中太少，只更新 sub-cn')
+    write_sub('sub', picked)
+    write('clash.yaml', build_clash(picked))
+    print('主订阅 sub / sub.txt / clash.yaml 已替换为白名单结果')
     return 0
 
 
