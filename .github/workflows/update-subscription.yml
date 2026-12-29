@@ -8,7 +8,9 @@ on:
     branches: [main]
     paths:
       - build.py
+      - make_cn.py
       - sources.txt
+      - verify-keys.txt
 
 concurrency:
   group: update-subscription
@@ -29,11 +31,14 @@ jobs:
       - name: 聚合与探测
         run: python build.py --check
 
+      - name: 生成实测可用订阅 sub-cn
+        run: python make_cn.py
+
       - name: 提交产物
         run: |
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add sub sub.txt clash.yaml pool.txt meta.json
+          git add sub sub.txt clash.yaml pool.txt meta.json sub-cn sub-cn.txt
           if git diff --cached --quiet; then
             echo "节点没有变化，跳过提交"
           else
