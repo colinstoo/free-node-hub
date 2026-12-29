@@ -1,0 +1,14 @@
+# 订阅源清单：每行一个地址，# 开头为注释
+# 支持 base64 编码订阅 / 明文 URI 列表；Clash YAML 会被自动跳过
+
+# Pawdroid/Free-servers（本机直连时通时不通，GitHub Actions 里稳定）
+https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub
+# 同一项目的 Cloudflare 备用入口（国内直连可达）
+https://sub.shadowsharing.com/sub
+
+# 社区聚合（体量大、更新勤，是主力来源）
+https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt
+https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt
+https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub
+https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt
+https://raw.githubusercontent.com/freefq/free/master/v2
