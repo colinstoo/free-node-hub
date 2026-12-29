@@ -1,5 +1,6 @@
 # 订阅源清单：每行一个地址，# 开头为注释
 # 支持 base64 编码订阅 / 明文 URI 列表；Clash YAML 会被自动跳过
+# 想要更多节点就往下面加一行，提交后 Actions 会自动重新聚合
 
 # Pawdroid/Free-servers（本机直连时通时不通，GitHub Actions 里稳定）
 https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub
