@@ -5,7 +5,8 @@
 
 输入：sources.txt（每行一个订阅地址，支持 base64 订阅 / 明文 URI 列表）
 输出：sub（base64，Karing/v2rayN/Shadowrocket 通用）、sub.txt（明文）、
-      clash.yaml（Mihomo/Clash 内核用）、meta.json（统计信息）
+      clash.yaml（Mihomo/Clash 内核用）、pool.txt（候选池，供本地 verify.py 真连测试）、
+      meta.json（统计信息）
 
 用法：
     python build.py            # 只抓取聚合
@@ -156,6 +157,25 @@ def check_alive(nodes, workers=64, timeout=2.5):
     return nodes
 
 
+def select_balanced(nodes, limit):
+    '''按协议轮流取样，避免某一种协议（例如 ss）把名额吃光。'''
+    buckets = {}
+    for n in nodes:
+        buckets.setdefault(n['uri'].split('://')[0], []).append(n)
+    keys = sorted(buckets.keys())
+    picked, idx = [], 0
+    while len(picked) < limit:
+        added = False
+        for k in keys:
+            if idx < len(buckets[k]) and len(picked) < limit:
+                picked.append(buckets[k][idx])
+                added = True
+        if not added:
+            break
+        idx += 1
+    return picked
+
+
 # ---------------------------------------------------------------- Clash 输出
 def parse_query(uri):
     return {k: v[0] for k, v in parse_qs(urlparse(uri.split('#')[0]).query).items()}
@@ -293,7 +313,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='做 TCP 连通性探测')
     ap.add_argument('--timeout', type=int, default=2, help='探测超时秒数')
-    ap.add_argument('--limit', type=int, default=400, help='最多保留节点数')
+    ap.add_argument('--limit', type=int, default=400, help='订阅里最多保留节点数')
+    ap.add_argument('--pool-limit', type=int, default=1500, help='候选池节点数上限')
     args = ap.parse_args()
 
     sources = load_sources()
@@ -321,7 +342,15 @@ def main():
         dead = [n for n in nodes if not n.get('alive')]
         print('连通性探测：可用 %d / 不可用 %d' % (len(alive), len(dead)), flush=True)
         nodes = alive + dead
-    nodes = nodes[:args.limit]
+
+    # 候选池：给本地 verify.py 做端到端真连测试用（轮询取样，协议均衡）
+    pool = select_balanced(nodes, args.pool_limit)
+    uris_pool = [with_name(n['uri'], n['name']) for n in pool]
+    if uris_pool:
+        with open('pool.txt', 'w', encoding='utf-8', newline=chr(10)) as f:
+            f.write(chr(10).join(uris_pool) + chr(10))
+
+    nodes = select_balanced(nodes, args.limit)
 
     uris = [with_name(n['uri'], n['name']) for n in nodes]
     plain = chr(10).join(uris) + chr(10) if uris else ''
@@ -342,6 +371,7 @@ def main():
     meta = {
         'generated_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'total': len(uris),
+        'pool_total': len(uris_pool),
         'alive': sum(1 for n in nodes if n.get('alive')),
         'by_protocol': scheme_count,
         'sources': stats,
@@ -349,7 +379,8 @@ def main():
     with open('meta.json', 'w', encoding='utf-8', newline=chr(10)) as f:
         json.dump(meta, f, ensure_ascii=False, indent=2)
 
-    print('输出完成：%d 个节点 -> sub / sub.txt / clash.yaml / meta.json' % len(uris))
+    print('输出完成：%d 个节点（候选池 %d）-> sub / sub.txt / clash.yaml / pool.txt / meta.json'
+          % (len(uris), len(uris_pool)))
     return 0 if uris else 1
 
 
