@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-29T04:00:07Z",
+  "generated_at": "2026-12-29T14:06:13Z",
   "total": 400,
   "pool_total": 1500,
   "alive": 355,
   "by_protocol": {
-    "hysteria2": 49,
+    "hysteria2": 50,
     "ss": 88,
     "trojan": 88,
-    "vless": 88,
+    "vless": 87,
     "vmess": 87
   },
   "sources": [
     {
       "source": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
       "ok": true,
-      "uris": 4219,
+      "uris": 4245,
       "seconds": 0.1
     },
     {
       "source": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
       "ok": true,
-      "uris": 606,
+      "uris": 661,
       "seconds": 0.0
     },
     {
       "source": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
       "ok": true,
-      "uris": 552,
+      "uris": 604,
       "seconds": 0.0
     },
     {
@@ -44,13 +44,13 @@
     {
       "source": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
       "ok": true,
-      "uris": 16,
+      "uris": 4,
       "seconds": 0.0
     },
     {
       "source": "https://sub.shadowsharing.com/sub",
       "ok": true,
-      "uris": 16,
+      "uris": 9,
       "seconds": 0.6
     }
   ]
