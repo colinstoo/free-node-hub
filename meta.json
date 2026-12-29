@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-29T14:06:13Z",
+  "generated_at": "2026-12-29T22:55:34Z",
   "total": 400,
   "pool_total": 1500,
-  "alive": 355,
+  "alive": 353,
   "by_protocol": {
-    "hysteria2": 50,
-    "ss": 88,
-    "trojan": 88,
+    "hysteria2": 53,
+    "ss": 87,
+    "trojan": 87,
     "vless": 87,
-    "vmess": 87
+    "vmess": 86
   },
   "sources": [
     {
       "source": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
       "ok": true,
-      "uris": 4245,
+      "uris": 4271,
       "seconds": 0.1
     },
     {
@@ -26,7 +26,7 @@
     {
       "source": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
       "ok": true,
-      "uris": 604,
+      "uris": 555,
       "seconds": 0.0
     },
     {
@@ -44,13 +44,13 @@
     {
       "source": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
       "ok": true,
-      "uris": 4,
+      "uris": 5,
       "seconds": 0.0
     },
     {
       "source": "https://sub.shadowsharing.com/sub",
       "ok": true,
-      "uris": 9,
+      "uris": 5,
       "seconds": 0.6
     }
   ]
