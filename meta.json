@@ -1,39 +1,39 @@
 {
-  "generated_at": "2026-12-30T13:18:02Z",
+  "generated_at": "2026-12-30T23:02:02Z",
   "total": 400,
   "pool_total": 1500,
-  "alive": 356,
+  "alive": 349,
   "by_protocol": {
-    "hysteria2": 50,
-    "ss": 88,
-    "trojan": 88,
-    "vless": 87,
-    "vmess": 87
+    "hysteria2": 57,
+    "ss": 86,
+    "trojan": 86,
+    "vless": 86,
+    "vmess": 85
   },
   "sources": [
     {
       "source": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
       "ok": true,
-      "uris": 4376,
-      "seconds": 0.2
+      "uris": 4381,
+      "seconds": 0.1
     },
     {
       "source": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
       "ok": true,
       "uris": 659,
-      "seconds": 0.0
+      "seconds": 0.1
     },
     {
       "source": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
       "ok": true,
-      "uris": 604,
-      "seconds": 0.3
+      "uris": 551,
+      "seconds": 0.1
     },
     {
       "source": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
       "ok": true,
       "uris": 18,
-      "seconds": 0.0
+      "seconds": 0.1
     },
     {
       "source": "https://raw.githubusercontent.com/freefq/free/master/v2",
@@ -45,13 +45,13 @@
       "source": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
       "ok": true,
       "uris": 6,
-      "seconds": 0.3
+      "seconds": 0.1
     },
     {
       "source": "https://sub.shadowsharing.com/sub",
       "ok": true,
       "uris": 6,
-      "seconds": 0.1
+      "seconds": 0.7
     }
   ]
 }
